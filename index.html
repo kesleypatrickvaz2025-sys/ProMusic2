@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>V4.2 • Player Profissional</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#a3ff00;
+    --primary2:#d5ff70;
+    --primary-dim:rgba(163,255,0,.16);
+
+    --bg:#080b08;
+    --glass:rgba(20,25,18,.62);
+    --glass2:rgba(30,38,25,.48);
+    --border:rgba(163,255,0,.16);
+    --border2:rgba(255,255,255,.08);
+
+    --text:#f3f3f3;
+    --muted:#aeb6ad;
+
+    --blur:24px;
+    --radius:18px;
+}
+
+body{
+    font-family:"Segoe UI",system-ui,sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%,rgba(163,255,0,.07),transparent 35%),
+        radial-gradient(circle at 85% 80%,rgba(0,255,170,.04),transparent 35%),
+        var(--bg);
+    color:var(--text);
+    height:100vh;
+    overflow:hidden;
+}
+
+/* =========================
+   TEMAS DE VIDRO
+========================= */
+
+body.glass-frost{
+    --primary:#a3ff00;
+    --primary-dim:rgba(163,255,0,.16);
+    --glass:rgba(20,25,18,.62);
+    --border:rgba(163,255,0,.16);
+}
+
+body.glass-neon{
+    --primary:#00ffcc;
+    --primary-dim:rgba(0,255,204,.15);
+    --glass:rgba(0,28,22,.60);
+    --border:rgba(0,255,204,.22);
+}
+
+body.glass-amber{
+    --primary:#ffb347;
+    --primary-dim:rgba(255,179,71,.15);
+    --glass:rgba(40,27,12,.60);
+    --border:rgba(255,179,71,.20);
+}
+
+body.glass-azure{
+    --primary:#4fc3ff;
+    --primary-dim:rgba(79,195,255,.15);
+    --glass:rgba(10,27,43,.60);
+    --border:rgba(79,195,255,.20);
+}
+
+body.glass-rose{
+    --primary:#ff6b9d;
+    --primary-dim:rgba(255,107,157,.15);
+    --glass:rgba(40,12,23,.60);
+    --border:rgba(255,107,157,.20);
+}
+
+body.glass-purple{
+    --primary:#bd7cff;
+    --primary-dim:rgba(189,124,255,.15);
+    --glass:rgba(28,13,45,.60);
+    --border:rgba(189,124,255,.22);
+}
+
+body.glass-red{
+    --primary:#ff4757;
+    --primary-dim:rgba(255,71,87,.15);
+    --glass:rgba(42,12,15,.60);
+    --border:rgba(255,71,87,.22);
+}
+
+body.glass-blue{
+    --primary:#5577ff;
+    --primary-dim:rgba(85,119,255,.15);
+    --glass:rgba(12,18,45,.60);
+    --border:rgba(85,119,255,.22);
+}
+
+body.glass-gold{
+    --primary:#ffd700;
+    --primary-dim:rgba(255,215,0,.15);
+    --glass:rgba(40,34,10,.60);
+    --border:rgba(255,215,0,.22);
+}
+
+body.glass-dark{
+    --primary:#bdbdbd;
+    --primary-dim:rgba(255,255,255,.08);
+    --glass:rgba(8,8,8,.78);
+    --border:rgba(255,255,255,.12);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.app{
+    display:flex;
+    height:calc(100vh - 92px);
+}
+
+.sidebar{
+    width:220px;
+    min-width:220px;
+    padding:22px 12px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.055),
+        var(--glass)
+    );
+
+    backdrop-filter:blur(var(--blur));
+    -webkit-backdrop-filter:blur(var(--blur));
+
+    border-right:1px solid var(--border);
+    box-shadow:10px 0 35px rgba(0,0,0,.35);
+}
+
+.logo{
+    padding:8px 12px 22px;
+    margin-bottom:10px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:var(--primary);
+    font-size:21px;
+    font-weight:700;
+
+    border-bottom:1px solid var(--border);
+}
+
+.logo i{
+    font-size:25px;
+}
+
+.nav{
+    width:100%;
+    padding:11px 14px;
+    border:1px solid transparent;
+    border-radius:13px;
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    background:transparent;
+    color:var(--muted);
+
+    font-size:14px;
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.nav i{
+    width:20px;
+    text-align:center;
+}
+
+.nav:hover,
+.nav.active{
+    color:var(--primary);
+    background:var(--primary-dim);
+    border-color:var(--border);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+    flex:1;
+    padding:28px 32px;
+    overflow:auto;
+
+    background:
+        radial-gradient(circle at 20% 20%,var(--primary-dim),transparent 35%);
+}
+
+.section{
+    display:none;
+    animation:appear .3s ease;
+}
+
+.section.active{
+    display:block;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:6px;
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.glass-panel{
+    margin-top:18px;
+    padding:22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            var(--glass)
+        );
+
+    backdrop-filter:blur(var(--blur));
+    -webkit-backdrop-filter:blur(var(--blur));
+
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.05),
+        0 15px 40px rgba(0,0,0,.28);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+    gap:17px;
+    margin-top:18px;
+}
+
+.card{
+    padding:14px;
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.05),
+            var(--glass)
+        );
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid var(--border);
+    border-radius:16px;
+
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color:var(--primary);
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+.cover{
+    aspect-ratio:1;
+    border-radius:12px;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(255,255,255,.04);
+    color:var(--primary);
+
+    font-size:34px;
+}
+
+.cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.card-title{
+    margin-top:10px;
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.card-sub{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.btn{
+    padding:9px 17px;
+    border-radius:25px;
+
+    border:1px solid var(--border);
+    background:var(--glass);
+
+    color:var(--muted);
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.btn:hover,
+.btn.active{
+    color:var(--primary);
+    background:var(--primary-dim);
+    border-color:var(--primary);
+}
+
+/* =========================
+   PLAYER
+========================= */
+
+.player{
+    height:92px;
+    min-height:92px;
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    padding:0 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.05),
+            var(--glass)
+        );
+
+    backdrop-filter:blur(30px);
+    -webkit-backdrop-filter:blur(30px);
+
+    border-top:1px solid var(--border);
+
+    box-shadow:0 -15px 40px rgba(0,0,0,.45);
+
+    position:relative;
+    z-index:20;
+}
+
+.track{
+    width:220px;
+    min-width:180px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.track-cover{
+    width:52px;
+    height:52px;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(255,255,255,.04);
+    color:var(--primary);
+}
+
+.track-cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.track-name{
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.track-artist{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+}
+
+.ctrl{
+    background:none;
+    border:0;
+
+    color:var(--muted);
+    font-size:20px;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.ctrl:hover{
+    color:var(--primary);
+    transform:scale(1.08);
+}
+
+.play{
+    font-size:31px;
+    color:var(--primary);
+}
+
+.progress{
+    flex:1;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    min-width:160px;
+}
+
+.time{
+    color:var(--muted);
+    font-size:12px;
+    min-width:36px;
+}
+
+.seek{
+    height:5px;
+    flex:1;
+
+    background:rgba(255,255,255,.12);
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+.seek-fill{
+    height:100%;
+    width:0;
+
+    border-radius:10px;
+    background:var(--primary);
+
+    box-shadow:0 0 10px var(--primary-dim);
+}
+
+.volume{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+input[type=range]{
+    accent-color:var(--primary);
+}
+
+/* =========================
+   EQUALIZADOR
+========================= */
+
+.eq-wrapper{
+    display:flex;
+    justify-content:center;
+    width:100%;
+}
+
+.eq-content{
+    width:min(900px,100%);
+}
+
+.eq-title{
+    text-align:center;
+    font-size:21px;
+    margin-bottom:5px;
+}
+
+.eq-description{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.presets{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+
+    margin:22px auto 28px;
+    max-width:850px;
+}
+
+.eq-bands{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:clamp(8px,2vw,24px);
+
+    width:100%;
+    padding:15px 5px 5px;
+
+    overflow-x:auto;
+}
+
+.band{
+    min-width:42px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+}
+
+.band-label{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.band-value{
+    color:var(--primary);
+    font-size:11px;
+    font-weight:bold;
+}
+
+.band input{
+    width:120px;
+    height:32px;
+
+    appearance:slider-vertical;
+    -webkit-appearance:slider-vertical;
+}
+
+.eq-extra{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+
+    margin-top:28px;
+    padding-top:20px;
+
+    border-top:1px solid var(--border);
+}
+
+.eq-control{
+    min-width:180px;
+}
+
+.eq-control label{
+    display:flex;
+    justify-content:space-between;
+
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.eq-control input{
+    width:100%;
+}
+
+/* =========================
+   VISUALIZADOR
+========================= */
+
+.visualizer{
+    height:330px;
+
+    margin-top:18px;
+
+    border-radius:18px;
+    overflow:hidden;
+
+    background:#060806;
+    border:1px solid var(--border);
+
+    box-shadow:inset 0 0 40px rgba(0,0,0,.5);
+}
+
+canvas{
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+.viz-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+}
+
+/* =========================
+   LISTA
+========================= */
+
+.song-list{
+    margin-top:15px;
+}
+
+.song{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:11px 13px;
+
+    border-bottom:1px solid rgba(255,255,255,.04);
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.song:hover{
+    background:var(--primary-dim);
+}
+
+.song-thumb{
+    width:45px;
+    height:45px;
+
+    border-radius:8px;
+
+    background:rgba(255,255,255,.04);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:var(--primary);
+
+    overflow:hidden;
+}
+
+.song-thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.song-info{
+    flex:1;
+}
+
+.song-title{
+    font-weight:500;
+}
+
+.song-detail{
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* =========================
+   CONFIGURAÇÕES
+========================= */
+
+.settings{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px 35px;
+    margin-top:15px;
+}
+
+.setting{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:13px 0;
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.setting span{
+    color:var(--muted);
+}
+
+select{
+    background:#101510;
+    color:white;
+
+    border:1px solid var(--border);
+    border-radius:8px;
+
+    padding:7px 10px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width:850px){
+
+    .sidebar{
+        width:70px;
+        min-width:70px;
+        padding:15px 6px;
+    }
+
+    .logo span,
+    .nav span{
+        display:none;
+    }
+
+    .logo{
+        justify-content:center;
+        padding-left:0;
+        padding-right:0;
+    }
+
+    .nav{
+        justify-content:center;
+        padding:13px 0;
+    }
+
+    .main{
+        padding:18px 15px;
+    }
+
+    .player{
+        gap:8px;
+        padding:0 10px;
+    }
+
+    .track{
+        width:125px;
+        min-width:100px;
+    }
+
+    .track-cover{
+        width:42px;
+        height:42px;
+    }
+
+    .volume{
+        display:none;
+    }
+
+    .controls{
+        gap:10px;
+    }
+
+    .settings{
+        grid-template-columns:1fr;
+    }
+
+    .eq-bands{
+        justify-content:flex-start;
+    }
+}
+
+@media(max-width:560px){
+
+    .track{
+        width:95px;
+    }
+
+    .track-cover{
+        display:none;
+    }
+
+    .ctrl:nth-child(1),
+    .ctrl:nth-child(5){
+        display:none;
+    }
+
+    .progress{
+        min-width:90px;
+    }
+}
+</style>
+</head>
+
+<body class="glass-frost">
+
+<div class="app">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <i class="fas fa-wave-square"></i>
+        <span>Player Pro</span>
+    </div>
+
+    <button class="nav active" data-section="home">
+        <i class="fas fa-home"></i>
+        <span>Início</span>
+    </button>
+
+    <button class="nav" data-section="music">
+        <i class="fas fa-music"></i>
+        <span>Músicas</span>
+    </button>
+
+    <button class="nav" data-section="eq">
+        <i class="fas fa-sliders-h"></i>
+        <span>Equalizador</span>
+    </button>
+
+    <button class="nav" data-section="visual">
+        <i class="fas fa-chart-bar"></i>
+        <span>Visualizador</span>
+    </button>
+
+    <button class="nav" data-section="lyrics">
+        <i class="fas fa-align-center"></i>
+        <span>Letras</span>
+    </button>
+
+    <button class="nav" data-section="settings">
+        <i class="fas fa-cog"></i>
+        <span>Configurações</span>
+    </button>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+<!-- HOME -->
+
+<section class="section active" id="home">
+
+    <h1>Player Profissional</h1>
+    <div class="subtitle">
+        Seu áudio com processamento suave e visual moderno.
+    </div>
+
+    <div class="glass-panel">
+
+        <h3>Adicionar músicas</h3>
+
+        <p class="subtitle" style="margin-top:6px">
+            Selecione arquivos MP3, WAV, OGG, M4A e outros formatos compatíveis.
+        </p>
+
+        <div style="margin-top:18px">
+
+            <input
+                id="fileInput"
+                type="file"
+                accept="audio/*"
+                multiple
+                style="display:none"
+            >
+
+            <button class="btn" id="addMusic">
+                <i class="fas fa-plus"></i>
+                Adicionar músicas
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="cover">
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="card-title" id="musicCount">0 músicas</div>
+            <div class="card-sub">Biblioteca</div>
+        </div>
+
+        <div class="card">
+            <div class="cover">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="card-title">Favoritos</div>
+            <div class="card-sub">Suas músicas</div>
+        </div>
+
+        <div class="card">
+            <div class="cover">
+                <i class="fas fa-sliders-h"></i>
+            </div>
+            <div class="card-title">EQ Pro</div>
+            <div class="card-sub">10 bandas</div>
+        </div>
+
+        <div class="card">
+            <div class="cover">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="card-title">Áudio suave</div>
+            <div class="card-sub">Anti-clipping</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MÚSICAS -->
+
+<section class="section" id="music">
+
+    <h1>Minhas músicas</h1>
+    <div class="subtitle">
+        Sua biblioteca de áudio
+    </div>
+
+    <div class="glass-panel">
+
+        <button class="btn" id="addMusic2">
+            <i class="fas fa-plus"></i>
+            Adicionar músicas
+        </button>
+
+        <div class="song-list" id="songList">
+
+            <div style="
+                text-align:center;
+                padding:45px;
+                color:var(--muted);
+            ">
+                Nenhuma música adicionada.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EQUALIZADOR -->
+
+<section class="section" id="eq">
+
+    <div class="eq-wrapper">
+
+        <div class="eq-content">
+
+            <div class="glass-panel">
+
+                <div class="eq-title">
+                    Equalizador
+                </div>
+
+                <div class="eq-description">
+                    10 bandas • processamento suave
+                </div>
+
+                <div class="presets" id="presets"></div>
+
+                <div class="eq-bands" id="eqBands"></div>
+
+                <div class="eq-extra">
+
+                    <div class="eq-control">
+                        <label>
+                            <span>Preamp</span>
+                            <b id="preampValue">0 dB</b>
+                        </label>
+                        <input id="preamp"
+                               type="range"
+                               min="-12"
+                               max="6"
+                               value="0"
+                               step=".1">
+                    </div>
+
+                    <div class="eq-control">
+                        <label>
+                            <span>Bass</span>
+                            <b id="bassValue">0%</b>
+                        </label>
+                        <input id="bass"
+                               type="range"
+                               min="0"
+                               max="100"
+                               value="0">
+                    </div>
+
+                    <div class="eq-control">
+                        <label>
+                            <span>Loudness</span>
+                            <b id="loudnessValue">0%</b>
+                        </label>
+                        <input id="loudness"
+                               type="range"
+                               min="0"
+                               max="100"
+                               value="0">
+                    </div>
+
+                    <div class="eq-control">
+                        <label>
+                            <span>Spatial</span>
+                            <b id="spatialValue">0%</b>
+                        </label>
+                        <input id="spatial"
+                               type="range"
+                               min="0"
+                               max="100"
+                               value="0">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VISUALIZADOR -->
+
+<section class="section" id="visual">
+
+    <h1>Visualizador</h1>
+
+    <div class="subtitle">
+        Visualização em tempo real do áudio.
+    </div>
+
+    <div class="visualizer">
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="viz-buttons">
+
+        <button class="btn viz active" data-viz="bars">
+            Barras
+        </button>
+
+        <button class="btn viz" data-viz="wave">
+            Onda
+        </button>
+
+        <button class="btn viz" data-viz="circle">
+            Círculo
+        </button>
+
+        <button class="btn viz" data-viz="particles">
+            Partículas
+        </button>
+
+        <button class="btn viz" data-viz="mirror">
+            Espelho
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- LETRAS -->
+
+<section class="section" id="lyrics">
+
+    <h1>Letras</h1>
+
+    <div class="glass-panel">
+
+        <div id="lyricsText"
+             style="
+             min-height:300px;
+             display:flex;
+             align-items:center;
+             justify-content:center;
+             text-align:center;
+             color:var(--muted);
+             line-height:1.8;
+             ">
+            Nenhuma letra carregada.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONFIGURAÇÕES -->
+
+<section class="section" id="settings">
+
+    <h1>Configurações</h1>
+
+    <div class="glass-panel">
+
+        <div class="settings">
+
+            <div class="setting">
+
+                <span>Estilo de vidro</span>
+
+                <select id="theme">
+
+                    <option value="glass-frost">Frost</option>
+                    <option value="glass-neon">Neon</option>
+                    <option value="glass-amber">Amber</option>
+                    <option value="glass-azure">Azure</option>
+                    <option value="glass-rose">Rose</option>
+                    <option value="glass-purple">Purple</option>
+                    <option value="glass-red">Red</option>
+                    <option value="glass-blue">Blue</option>
+                    <option value="glass-gold">Gold</option>
+                    <option value="glass-dark">Dark</option>
+
+                </select>
+
+            </div>
+
+            <div class="setting">
+
+                <span>Normalização suave</span>
+
+                <input
+                    type="checkbox"
+                    id="normalizer"
+                    checked
+                >
+
+            </div>
+
+            <div class="setting">
+
+                <span>Visualizador ativo</span>
+
+                <input
+                    type="checkbox"
+                    id="visualizerToggle"
+                    checked
+                >
+
+            </div>
+
+            <div class="setting">
+
+                <span>Volume máximo seguro</span>
+
+                <select id="maxVolume">
+                    <option value="0.85">85%</option>
+                    <option value="0.90">90%</option>
+                    <option value="0.95">95%</option>
+                    <option value="1">100%</option>
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<!-- ================= PLAYER ================= -->
+
+<footer class="player">
+
+    <div class="track">
+
+        <div class="track-cover" id="trackCover">
+            <i class="fas fa-music"></i>
+        </div>
+
+        <div style="min-width:0">
+
+            <div class="track-name" id="trackName">
+                Nenhuma música
+            </div>
+
+            <div class="track-artist" id="trackArtist">
+                Player Pro
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="controls">
+
+        <button class="ctrl" id="shuffle">
+            <i class="fas fa-random"></i>
+        </button>
+
+        <button class="ctrl" id="prev">
+            <i class="fas fa-step-backward"></i>
+        </button>
+
+        <button class="ctrl play" id="play">
+            <i class="fas fa-play"></i>
+        </button>
+
+        <button class="ctrl" id="next">
+            <i class="fas fa-step-forward"></i>
+        </button>
+
+        <button class="ctrl" id="repeat">
+            <i class="fas fa-redo"></i>
+        </button>
+
+    </div>
+
+
+    <div class="progress">
+
+        <span class="time" id="currentTime">
+            0:00
+        </span>
+
+        <div class="seek" id="seek">
+            <div class="seek-fill" id="seekFill"></div>
+        </div>
+
+        <span class="time" id="duration">
+            0:00
+        </span>
+
+    </div>
+
+
+    <div class="volume">
+
+        <i class="fas fa-volume-down"></i>
+
+        <input
+            id="volume"
+            type="range"
+            min="0"
+            max="1"
+            value=".75"
+            step=".01"
+        >
+
+    </div>
+
+</footer>
+
+
+<audio id="audio" crossorigin="anonymous"></audio>
+
+
+<script>
+
+/* =====================================================
+   PLAYER PRO V4.2
+===================================================== */
+
+const audio = document.getElementById("audio");
+const fileInput = document.getElementById("fileInput");
+
+let tracks = [];
+let currentIndex = -1;
+
+let audioContext = null;
+let sourceNode = null;
+
+let analyser = null;
+let masterGain = null;
+let compressor = null;
+
+let eqFilters = [];
+
+let bassFilter = null;
+let loudnessGain = null;
+let spatialGain = null;
+
+let objectUrl = null;
+
+let currentViz = "bars";
+let repeat = false;
+let shuffle = false;
+
+
+/* =====================================================
+   CONFIGURAÇÃO DO EQUALIZADOR
+===================================================== */
+
+const frequencies = [
+    60,
+    120,
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000,
+    12000,
+    16000
+];
+
+const presetData = {
+
+    "Normal":[0,0,0,0,0,0,0,0,0,0],
+
+    "Bass":[5,4,3,2,1,0,0,0,0,0],
+
+    "Bass+":[7,6,4,2,0,0,0,0,0,0],
+
+    "Deep Bass":[8,7,5,3,1,0,0,0,0,0],
+
+    "Rock":[4,3,1,0,-1,1,3,4,3,2],
+
+    "Pop":[-1,1,3,4,3,1,0,2,3,3],
+
+    "Hip-Hop":[5,5,2,0,1,2,3,2,1,1],
+
+    "Rap":[4,5,3,1,0,2,4,3,2,1],
+
+    "Electronic":[4,3,1,0,2,4,5,4,3,2],
+
+    "Dance":[5,4,2,0,1,3,4,4,3,2],
+
+    "R&B":[3,3,1,0,1,3,3,2,2,2],
+
+    "Vocal":[-2,-1,0,2,4,4,3,2,1,0],
+
+    "Acoustic":[1,2,1,2,3,2,1,2,3,2],
+
+    "Classical":[2,1,0,1,2,2,1,2,3,3],
+
+    "Jazz":[3,2,1,1,0,1,2,3,3,3],
+
+    "Metal":[5,3,1,0,-1,2,4,5,4,3],
+
+    "Reggae":[4,4,2,0,1,2,3,3,2,2],
+
+    "Latin":[3,3,1,1,2,2,3,2,2,2],
+
+    "Podcast":[-3,-2,-1,2,4,4,3,1,0,-1],
+
+    "Loud":[4,3,2,1,1,2,3,3,2,1],
+
+    "Soft":[-2,-1,0,1,2,1,0,-1,-1,-2],
+
+    "Treble":[0,0,-1,0,1,2,4,5,5,4],
+
+    "Treble+":[0,0,-1,0,1,3,5,6,6,5],
+
+    "Club":[5,4,2,0,2,4,5,4,3,2],
+
+    "Cinema":[4,2,0,1,2,1,2,3,3,3],
+
+    "Car":[4,3,2,0,1,2,3,2,2,1],
+
+    "Studio":[0,0,0,0,0,0,0,0,0,0],
+
+    "Flat":[0,0,0,0,0,0,0,0,0,0]
+};
+
+
+/* =====================================================
+   CRIA PRESETS
+===================================================== */
+
+const presets = document.getElementById("presets");
+
+Object.keys(presetData).forEach(name => {
+
+    const button = document.createElement("button");
+
+    button.className = "btn";
+    button.textContent = name;
+
+    button.addEventListener("click", () => {
+
+        applyPreset(name);
+
+        document
+        .querySelectorAll("#presets .btn")
+        .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+
+    });
+
+    presets.appendChild(button);
+
+});
+
+
+/* =====================================================
+   CRIA BANDAS
+===================================================== */
+
+const eqBands = document.getElementById("eqBands");
+
+frequencies.forEach((frequency,index) => {
+
+    const div = document.createElement("div");
+
+    div.className = "band";
+
+    div.innerHTML = `
+
+        <div class="band-value" id="eqValue${index}">
+            0 dB
+        </div>
+
+        <input
+            id="eq${index}"
+            type="range"
+            min="-12"
+            max="12"
+            step=".1"
+            value="0"
+        >
+
+        <div class="band-label">
+            ${formatFrequency(frequency)}
+        </div>
+
+    `;
+
+    eqBands.appendChild(div);
+
+});
+
+
+function formatFrequency(f){
+
+    if(f >= 1000){
+        return (f/1000)+"k";
+    }
+
+    return f;
+}
+
+
+/* =====================================================
+   ÁUDIO
+===================================================== */
+
+function setupAudio(){
+
+    if(audioContext) return;
+
+    audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+    )();
+
+    sourceNode =
+        audioContext.createMediaElementSource(audio);
+
+    analyser =
+        audioContext.createAnalyser();
+
+    analyser.fftSize = 2048;
+
+    analyser.smoothingTimeConstant = .82;
+
+
+    /* EQ */
+
+    eqFilters = frequencies.map((frequency,index) => {
+
+        const filter =
+            audioContext.createBiquadFilter();
+
+        filter.type = "peaking";
+
+        filter.frequency.value = frequency;
+
+        filter.Q.value = 1.05;
+
+        filter.gain.value = 0;
+
+        return filter;
+
+    });
+
+
+    /* Bass */
+
+    bassFilter =
+        audioContext.createBiquadFilter();
+
+    bassFilter.type = "lowshelf";
+    bassFilter.frequency.value = 110;
+    bassFilter.gain.value = 0;
+
+
+    /* Loudness */
+
+    loudnessGain =
+        audioContext.createGain();
+
+    loudnessGain.gain.value = 1;
+
+
+    /* Spatial */
+
+    spatialGain =
+        audioContext.createGain();
+
+    spatialGain.gain.value = 1;
+
+
+    /* Compressor / limiter */
+
+    compressor =
+        audioContext.createDynamicsCompressor();
+
+    compressor.threshold.value = -4;
+    compressor.knee.value = 8;
+    compressor.ratio.value = 4;
+    compressor.attack.value = .015;
+    compressor.release.value = .15;
+
+
+    /* Master */
+
+    masterGain =
+        audioContext.createGain();
+
+    masterGain.gain.value = .75;
+
+
+    /*
+       Cadeia:
+
+       Source
+       ↓
+       EQ
+       ↓
+       Bass
+       ↓
+       Loudness
+       ↓
+       Spatial
+       ↓
+       Compressor
+       ↓
+       Master
+       ↓
+       Analyser
+       ↓
+       Destination
+    */
+
+    let node = sourceNode;
+
+    eqFilters.forEach(filter => {
+
+        node.connect(filter);
+
+        node = filter;
+
+    });
+
+    node.connect(bassFilter);
+
+    bassFilter.connect(loudnessGain);
+
+    loudnessGain.connect(spatialGain);
+
+    spatialGain.connect(compressor);
+
+    compressor.connect(masterGain);
+
+    masterGain.connect(analyser);
+
+    analyser.connect(audioContext.destination);
+
+}
+
+
+/* =====================================================
+   TRANSIÇÃO SUAVE
+===================================================== */
+
+function smoothParam(param,value,time=.08){
+
+    if(!audioContext) return;
+
+    const now = audioContext.currentTime;
+
+    try{
+
+        param.cancelScheduledValues(now);
+
+        param.setValueAtTime(param.value,now);
+
+        param.linearRampToValueAtTime(
+            value,
+            now + time
+        );
+
+    }catch(e){
+
+        param.value = value;
+
+    }
+
+}
+
+
+/* =====================================================
+   PRESET
+===================================================== */
+
+function applyPreset(name){
+
+    const values = presetData[name];
+
+    if(!values) return;
+
+    values.forEach((value,index)=>{
+
+        const slider =
+            document.getElementById("eq"+index);
+
+        slider.value = value;
+
+        document.getElementById(
+            "eqValue"+index
+        ).textContent =
+            `${Number(value).toFixed(1)} dB`;
+
+        if(eqFilters[index]){
+
+            smoothParam(
+                eqFilters[index].gain,
+                Number(value),
+                .12
+            );
+
+        }
+
+    });
+
+}
+
+
+/* =====================================================
+   EQ MANUAL
+===================================================== */
+
+frequencies.forEach((_,index)=>{
+
+    const slider =
+        document.getElementById("eq"+index);
+
+    slider.addEventListener("input",()=>{
+
+        const value =
+            Number(slider.value);
+
+        document.getElementById(
+            "eqValue"+index
+        ).textContent =
+            `${value.toFixed(1)} dB`;
+
+        if(eqFilters[index]){
+
+            smoothParam(
+                eqFilters[index].gain,
+                value,
+                .06
+            );
+
+        }
+
+    });
+
+});
+
+
+/* =====================================================
+   PREAMP
+===================================================== */
+
+document.getElementById("preamp")
+.addEventListener("input",e=>{
+
+    const value =
+        Number(e.target.value);
+
+    document.getElementById(
+        "preampValue"
+    ).textContent =
+        `${value.toFixed(1)} dB`;
+
+    if(masterGain){
+
+        const linear =
+            Math.pow(10,value/20) * .75;
+
+        smoothParam(
+            masterGain.gain,
+            Math.min(linear,.9),
+            .08
+        );
+
+    }
+
+});
+
+
+/* =====================================================
+   BASS
+===================================================== */
+
+document.getElementById("bass")
+.addEventListener("input",e=>{
+
+    const value =
+        Number(e.target.value);
+
+    document.getElementById(
+        "bassValue"
+    ).textContent =
+        `${value}%`;
+
+    if(bassFilter){
+
+        const gain =
+            value * .12;
+
+        smoothParam(
+            bassFilter.gain,
+            gain,
+            .10
+        );
+
+    }
+
+});
+
+
+/* =====================================================
+   LOUDNESS
+===================================================== */
+
+document.getElementById("loudness")
+.addEventListener("input",e=>{
+
+    const value =
+        Number(e.target.value);
+
+    document.getElementById(
+        "loudnessValue"
+    ).textContent =
+        `${value}%`;
+
+    if(loudnessGain){
+
+        /*
+          Ganho limitado para evitar clipping.
+        */
+
+        const gain =
+            1 + (value/100)*.22;
+
+        smoothParam(
+            loudnessGain.gain,
+            Math.min(gain,1.22),
+            .12
+        );
+
+    }
+
+});
+
+
+/* =====================================================
+   SPATIAL
+===================================================== */
+
+document.getElementById("spatial")
+.addEventListener("input",e=>{
+
+    const value =
+        Number(e.target.value);
+
+    document.getElementById(
+        "spatialValue"
+    ).textContent =
+        `${value}%`;
+
+    if(spatialGain){
+
+        const gain =
+            1 + value/100*.08;
+
+        smoothParam(
+            spatialGain.gain,
+            Math.min(gain,1.08),
+            .15
+        );
+
+    }
+
+});
+
+
+/* =====================================================
+   ARQUIVOS
+===================================================== */
+
+document.getElementById("addMusic")
+.addEventListener("click",()=>{
+    fileInput.click();
+});
+
+document.getElementById("addMusic2")
+.addEventListener("click",()=>{
+    fileInput.click();
+});
+
+
+fileInput.addEventListener("change",e=>{
+
+    const files =
+        Array.from(e.target.files);
+
+    files.forEach(file=>{
+
+        if(!file.type.startsWith("audio/"))
+            return;
+
+        tracks.push({
+
+            file:file,
+
+            name:
+                file.name.replace(
+                    /\.[^/.]+$/,
+                    ""
+                ),
+
+            artist:"Arquivo local",
+
+            cover:null
+
+        });
+
+    });
+
+    renderTracks();
+
+    document.getElementById(
+        "musicCount"
+    ).textContent =
+        `${tracks.length} músicas`;
+
+    if(currentIndex === -1 && tracks.length){
+
+        loadTrack(0);
+
+    }
+
+    fileInput.value="";
+
+});
+
+
+/* =====================================================
+   LISTA
+===================================================== */
+
+function renderTracks(){
+
+    const list =
+        document.getElementById("songList");
+
+    list.innerHTML="";
+
+    if(!tracks.length){
+
+        list.innerHTML=`
+            <div style="
+                text-align:center;
+                padding:45px;
+                color:var(--muted)
+            ">
+                Nenhuma música adicionada.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    tracks.forEach((track,index)=>{
+
+        const item =
+            document.createElement("div");
+
+        item.className="song";
+
+        item.innerHTML=`
+
+            <div class="song-thumb">
+                <i class="fas fa-music"></i>
+            </div>
+
+            <div class="song-info">
+
+                <div class="song-title">
+                    ${escapeHTML(track.name)}
+                </div>
+
+                <div class="song-detail">
+                    ${escapeHTML(track.artist)}
+                </div>
+
+            </div>
+
+            <i class="fas fa-play"
+               style="color:var(--primary)">
+            </i>
+
+        `;
+
+        item.addEventListener(
+            "click",
+            ()=>loadTrack(index)
+        );
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+function escapeHTML(text){
+
+    return String(text)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =====================================================
+   CARREGAR MÚSICA
+===================================================== */
+
+function loadTrack(index){
+
+    if(!tracks[index]) return;
+
+    currentIndex=index;
+
+    setupAudio();
+
+    if(audioContext.state==="suspended"){
+        audioContext.resume();
+    }
+
+    const track =
+        tracks[index];
+
+    if(objectUrl){
+
+        URL.revokeObjectURL(objectUrl);
+
+    }
+
+    objectUrl =
+        URL.createObjectURL(track.file);
+
+    audio.src=objectUrl;
+
+    audio.load();
+
+    document.getElementById(
+        "trackName"
+    ).textContent =
+        track.name;
+
+    document.getElementById(
+        "trackArtist"
+    ).textContent =
+        track.artist;
+
+    audio.play()
+        .then(()=>updatePlayButton())
+        .catch(()=>{});
+
+}
+
+
+/* =====================================================
+   PLAY / PAUSE
+===================================================== */
+
+document.getElementById("play")
+.addEventListener("click",async()=>{
+
+    if(currentIndex===-1){
+
+        if(tracks.length){
+
+            await loadTrack(0);
+
+        }
+
+        return;
+
+    }
+
+    setupAudio();
+
+    if(audioContext.state==="suspended"){
+        await audioContext.resume();
+    }
+
+    if(audio.paused){
+
+        audio.play();
+
+    }else{
+
+        audio.pause();
+
+    }
+
+});
+
+
+audio.addEventListener(
+    "play",
+    updatePlayButton
+);
+
+audio.addEventListener(
+    "pause",
+    updatePlayButton
+);
+
+
+function updatePlayButton(){
+
+    document
+    .querySelector("#play i")
+    .className =
+        audio.paused
+        ? "fas fa-play"
+        : "fas fa-pause";
+
+}
+
+
+/* =====================================================
+   PRÓXIMA
+===================================================== */
+
+document.getElementById("next")
+.addEventListener("click",nextTrack);
+
+function nextTrack(){
+
+    if(!tracks.length) return;
+
+    let next;
+
+    if(shuffle){
+
+        next =
+            Math.floor(
+                Math.random()*tracks.length
+            );
+
+    }else{
+
+        next =
+            currentIndex+1;
+
+        if(next>=tracks.length)
+            next=0;
+
+    }
+
+    loadTrack(next);
+
+}
+
+
+/* =====================================================
+   ANTERIOR
+===================================================== */
+
+document.getElementById("prev")
+.addEventListener("click",()=>{
+
+    if(!tracks.length) return;
+
+    let previous =
+        currentIndex-1;
+
+    if(previous<0)
+        previous=tracks.length-1;
+
+    loadTrack(previous);
+
+});
+
+
+/* =====================================================
+   SHUFFLE
+===================================================== */
+
+document.getElementById("shuffle")
+.addEventListener("click",e=>{
+
+    shuffle=!shuffle;
+
+    e.currentTarget.style.color =
+        shuffle
+        ? "var(--primary)"
+        : "";
+
+});
+
+
+/* =====================================================
+   REPEAT
+===================================================== */
+
+document.getElementById("repeat")
+.addEventListener("click",e=>{
+
+    repeat=!repeat;
+
+    e.currentTarget.style.color =
+        repeat
+        ? "var(--primary)"
+        : "";
+
+});
+
+
+audio.addEventListener("ended",()=>{
+
+    if(repeat){
+
+        audio.currentTime=0;
+
+        audio.play();
+
+    }else{
+
+        nextTrack();
+
+    }
+
+});
+
+
+/* =====================================================
+   PROGRESSO
+===================================================== */
+
+audio.addEventListener(
+    "timeupdate",
+    updateProgress
+);
+
+audio.addEventListener(
+    "loadedmetadata",
+    ()=>{
+
+        document.getElementById(
+            "duration"
+        ).textContent =
+            formatTime(audio.duration);
+
+    }
+);
+
+
+function updateProgress(){
+
+    if(!audio.duration) return;
+
+    const percent =
+        (audio.currentTime/audio.duration)*100;
+
+    document.getElementById(
+        "seekFill"
+    ).style.width =
+        percent+"%";
+
+    document.getElementById(
+        "currentTime"
+    ).textContent =
+        formatTime(audio.currentTime);
+
+}
+
+
+document.getElementById("seek")
+.addEventListener("click",e=>{
+
+    if(!audio.duration) return;
+
+    const rect =
+        e.currentTarget.getBoundingClientRect();
+
+    const percent =
+        (e.clientX-rect.left)/rect.width;
+
+    audio.currentTime =
+        percent*audio.duration;
+
+});
+
+
+function formatTime(seconds){
+
+    if(!isFinite(seconds))
+        return "0:00";
+
+    const min =
+        Math.floor(seconds/60);
+
+    const sec =
+        Math.floor(seconds%60)
+        .toString()
+        .padStart(2,"0");
+
+    return `${min}:${sec}`;
+
+}
+
+
+/* =====================================================
+   VOLUME
+===================================================== */
+
+document.getElementById("volume")
+.addEventListener("input",e=>{
+
+    let value =
+        Number(e.target.value);
+
+    const max =
+        Number(
+            document.getElementById(
+                "maxVolume"
+            ).value
+        );
+
+    value =
+        Math.min(value,max);
+
+    /*
+       Mudança suave evita pequenos clicks.
+    */
+
+    if(masterGain){
+
+        smoothParam(
+            masterGain.gain,
+            value,
+            .04
+        );
+
+    }
+
+});
+
+
+/* =====================================================
+   TEMAS
+===================================================== */
+
+document.getElementById("theme")
+.addEventListener("change",e=>{
+
+    document.body.className =
+        e.target.value;
+
+});
+
+
+/* =====================================================
+   NAVEGAÇÃO
+===================================================== */
+
+document.querySelectorAll(".nav")
+.forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        const section =
+            button.dataset.section;
+
+        document
+        .querySelectorAll(".nav")
+        .forEach(b=>b.classList.remove("active"));
+
+        button.classList.add("active");
+
+        document
+        .querySelectorAll(".section")
+        .forEach(s=>s.classList.remove("active"));
+
+        document
+        .getElementById(section)
+        .classList.add("active");
+
+    });
+
+});
+
+
+/* =====================================================
+   VISUALIZADOR
+===================================================== */
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+let dataArray;
+
+function resizeCanvas(){
+
+    const rect =
+        canvas.getBoundingClientRect();
+
+    canvas.width =
+        Math.max(1,rect.width);
+
+    canvas.height =
+        Math.max(1,rect.height);
+
+}
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+resizeCanvas();
+
+
+function drawVisualizer(){
+
+    requestAnimationFrame(
+        drawVisualizer
+    );
+
+    if(!analyser){
+
+        ctx.clearRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        return;
+
+    }
+
+    const bufferLength =
+        analyser.frequencyBinCount;
+
+    if(!dataArray ||
+       dataArray.length!==bufferLength){
+
+        dataArray =
+            new Uint8Array(bufferLength);
+
+    }
+
+    analyser.getByteFrequencyData(
+        dataArray
+    );
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    const w=canvas.width;
+    const h=canvas.height;
+
+    const primary =
+        getComputedStyle(
+            document.body
+        ).getPropertyValue(
+            "--primary"
+        );
+
+
+    /* ================= BARRAS ================= */
+
+    if(currentViz==="bars"){
+
+        const bars=70;
+
+        const step =
+            Math.floor(
+                bufferLength/bars
+            );
+
+        const barWidth =
+            w/bars;
+
+        for(let i=0;i<bars;i++){
+
+            const value =
+                dataArray[i*step]||0;
+
+            const barHeight =
+                (value/255)*h*.85;
+
+            const x=i*barWidth;
+
+            ctx.fillStyle=primary;
+
+            ctx.fillRect(
+                x,
+                h-barHeight,
+                barWidth-2,
+                barHeight
+            );
+
+        }
+
+    }
+
+
+    /* ================= ONDA ================= */
+
+    if(currentViz==="wave"){
+
+        analyser.getByteTimeDomainData(
+            dataArray
+        );
+
+        ctx.beginPath();
+
+        ctx.lineWidth=2;
+        ctx.strokeStyle=primary;
+
+        for(
+            let i=0;
+            i<dataArray.length;
+            i++
+        ){
+
+            const x =
+                i/dataArray.length*w;
+
+            const y =
+                dataArray[i]/255*h;
+
+            if(i===0)
+                ctx.moveTo(x,y);
+            else
+                ctx.lineTo(x,y);
+
+        }
+
+        ctx.stroke();
+
+    }
+
+
+    /* ================= CÍRCULO ================= */
+
+    if(currentViz==="circle"){
+
+        const cx=w/2;
+        const cy=h/2;
+
+        const base=Math.min(w,h)*.18;
+
+        for(
+            let i=0;
+            i<100;
+            i++
+        ){
+
+            const value =
+                dataArray[
+                    i*5
+                ]||0;
+
+            const angle =
+                i/100*Math.PI*2;
+
+            const radius =
+                base+
+                value/255*Math.min(w,h)*.27;
+
+            const x=
+                cx+Math.cos(angle)*radius;
+
+            const y=
+                cy+Math.sin(angle)*radius;
+
+            ctx.fillStyle=primary;
+
+            ctx.fillRect(
+                x,
+                y,
+                3,
+                3
+            );
+
+        }
+
+    }
+
+
+    /* ================= ESPELHO ================= */
+
+    if(currentViz==="mirror"){
+
+        const bars=60;
+
+        for(let i=0;i<bars;i++){
+
+            const value =
+                dataArray[
+                    i*3
+                ]||0;
+
+            const height =
+                value/255*h*.42;
+
+            const x =
+                i*(w/bars);
+
+            ctx.fillStyle=primary;
+
+            ctx.fillRect(
+                x,
+                h/2-height,
+                w/bars-2,
+                height
+            );
+
+            ctx.fillRect(
+                x,
+                h/2,
+                w/bars-2,
+                height
+            );
+
+        }
+
+    }
+
+
+    /* ================= PARTÍCULAS ================= */
+
+    if(currentViz==="particles"){
+
+        for(let i=0;i<90;i++){
+
+            const value =
+                dataArray[
+                    i*3
+                ]||0;
+
+            const x =
+                (i*97)%w;
+
+            const y =
+                h-
+                value/255*h;
+
+            const size =
+                1+
+                value/80;
+
+            ctx.fillStyle=primary;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                size,
+                0,
+                Math.PI*2
+            );
+
+            ctx.fill();
+
+        }
+
+    }
+
+}
+
+drawVisualizer();
+
+
+/* =====================================================
+   BOTÕES DO VISUALIZADOR
+===================================================== */
+
+document.querySelectorAll(".viz")
+.forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        currentViz =
+            button.dataset.viz;
+
+        document
+        .querySelectorAll(".viz")
+        .forEach(b=>b.classList.remove("active"));
+
+        button.classList.add("active");
+
+    });
+
+});
+
+
+/* =====================================================
+   TECLADO
+===================================================== */
+
+document.addEventListener("keydown",e=>{
+
+    if(
+        e.code==="Space" &&
+        e.target.tagName!=="INPUT"
+    ){
+
+        e.preventDefault();
+
+        document
+        .getElementById("play")
+        .click();
+
+    }
+
+    if(e.code==="ArrowRight"){
+
+        if(audio.duration){
+
+            audio.currentTime =
+                Math.min(
+                    audio.currentTime+5,
+                    audio.duration
+                );
+
+        }
+
+    }
+
+    if(e.code==="ArrowLeft"){
+
+        audio.currentTime =
+            Math.max(
+                audio.currentTime-5,
+                0
+            );
+
+    }
+
+});
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+applyPreset("Normal");
+
+document
+.querySelector("#presets .btn")
+.classList.add("active");
+
+
+/*
+   Ativa o AudioContext somente quando necessário.
+   Isso evita problemas de autoplay em celulares.
+*/
+
+audio.addEventListener("play",()=>{
+
+    setupAudio();
+
+    if(
+        audioContext &&
+        audioContext.state==="suspended"
+    ){
+
+        audioContext.resume();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
